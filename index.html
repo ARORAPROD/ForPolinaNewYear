@@ -134,7 +134,7 @@ function commitScreen(s){
   document.querySelectorAll('main section').forEach(e=>{e.hidden=e.id!==s;e.classList.remove('leaving','entering');e.inert=e.id!==s});
   window.scrollTo(0,0);
   if(s==='letter')$('letter').querySelector('article').scrollTop=0;
-  if(['gate','mail','letter','galaxy','final'].includes(s))try{localStorage.setItem('polinaNY2027-v7-test',s)}catch(e){}
+  if(['gate','mail','letter','galaxy','final'].includes(s))try{localStorage.setItem('polinaNY2027-live',s)}catch(e){}
   if(s==='galaxy'||s==='final'){morphFrom=blend;morphAt=performance.now();morphDuration=s==='final'?5000:2300}
   if(s==='galaxy')$('morph').disabled=blend>.01;
   if(s==='final'){$('final').inert=!reduced;document.body.classList.toggle('morphing',!reduced)}
@@ -149,7 +149,7 @@ function show(s){
   el.inert=true;el.classList.remove('entering');el.classList.add('leaving');
   setTimeout(()=>commitScreen(s),300)
 }
-const target=Date.parse('2027-01-01T00:00:00+03:00');function tick(){if(stage!=='count')return;let n=Math.max(0,Math.ceil((countEnd-Date.now())/1000));if(!n){show('ready');return}let a=[Math.floor(n/86400),Math.floor(n/3600)%24,Math.floor(n/60)%60,n%60];$('clock').innerHTML=a.map((v,i)=>`<div><b>${String(v).padStart(2,'0')}</b><small>${['Дней','Часов','Минут','Секунд'][i]}</small></div>`).join('')}let countEnd=Date.now()-1000;setInterval(tick,1000);$('answer').onsubmit=e=>{e.preventDefault();if($('word').value.trim().toLowerCase()==='я'){playMusic();show('mail')}else{$('error').textContent='Попробуй ещё раз ❤️';$('word').classList.remove('shake');void $('word').offsetWidth;$('word').classList.add('shake');document.body.classList.add('dim');setTimeout(()=>document.body.classList.remove('dim'),650)}};let opened=false;
+const target=Date.parse('2027-01-01T00:00:00+03:00');function tick(){if(stage!=='count')return;let n=Math.max(0,Math.ceil((countEnd-Date.now())/1000));if(!n){show('ready');return}let a=[Math.floor(n/86400),Math.floor(n/3600)%24,Math.floor(n/60)%60,n%60];$('clock').innerHTML=a.map((v,i)=>`<div><b>${String(v).padStart(2,'0')}</b><small>${['Дней','Часов','Минут','Секунд'][i]}</small></div>`).join('')}let countEnd=target;setInterval(tick,1000);tick();$('answer').onsubmit=e=>{e.preventDefault();if($('word').value.trim().toLowerCase()==='я'){playMusic();show('mail')}else{$('error').textContent='Попробуй ещё раз ❤️';$('word').classList.remove('shake');void $('word').offsetWidth;$('word').classList.add('shake');document.body.classList.add('dim');setTimeout(()=>document.body.classList.remove('dim'),650)}};let opened=false;
 const fx=$('mailFx'),fc=fx.getContext('2d');
 function openMail(){if(opened)return;opened=true;const env=$('env'),mail=$('mail');env.classList.add('breaking');mail.querySelector('.muted').textContent='Письмо открывается…';
 if(matchMedia('(prefers-reduced-motion: reduce)').matches){show('letter');return}
@@ -332,11 +332,11 @@ function restart(){
  document.body.classList.remove('dim');$('compliment').textContent='';$('actionStatus').textContent='';
  $('finalCaption').textContent='Мой самый главный подарок 2026 года — ты.';
  bag=[];saved='gate';ci=0;yaw=0;tilt=.70;spin=0;velocity=0;drag=null;
- try{localStorage.setItem('polinaNY2027-v7-test','gate')}catch(e){}
+ try{localStorage.setItem('polinaNY2027-live','gate')}catch(e){}
  show('gate');
 }
 $('restart').onclick=restart;$('replay').onclick=restart;
-let saved;try{saved=localStorage.getItem('polinaNY2027-v7-test')}catch(e){}
+let saved;try{saved=localStorage.getItem('polinaNY2027-live')}catch(e){}
 $('continueSaved').onclick=()=>{if(['mail','letter','galaxy','final'].includes(saved))playMusic();show(saved);};
 $('begin').onclick=()=>show(['gate','mail','letter','galaxy','final'].includes(saved)?'resume':'gate');
 show('count');tick();
