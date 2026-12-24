@@ -1,0 +1,389 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow"><title>Новый год для Поли</title><style>
+@import url('https://fonts.googleapis.com/css2?family=Caveat:wght@400;500;600&display=swap');
+
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% 40%,#48192b,#160911 75%);color:#f8e9df;font:16px Georgia,serif;min-height:100dvh}canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}main{position:relative;min-height:100dvh;display:grid;place-items:center;padding: max(24px,env(safe-area-inset-top)) 20px max(24px,env(safe-area-inset-bottom))}section{width:min(100%,520px);text-align:center;animation:appear .9s both}section[hidden]{display:none}h1{font-weight:400;font-size:clamp(28px,7vw,42px);margin:18px 0}p{line-height:1.65}small,.muted{color:#d2aeb8}button,input{font:inherit;border-radius:28px;padding:15px 20px;width:100%;max-width:340px}button{border:0;background:linear-gradient(110deg,#f9e4a6,#c99748);color:#351923;cursor:pointer;box-shadow:0 5px 25px #e6b96b25}button:active{transform:scale(.97)}input{background:#ffffff09;border:1px solid #a4776b;color:white;text-align:center;margin:15px 0 10px}#clock{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:32px 0}#clock div{background:#ffffff08;border:1px solid #d5a35b33;border-radius:14px;padding:14px 2px}#clock b{display:block;color:#f2d394;font-size:clamp(22px,6vw,34px);font-variant-numeric:tabular-nums}#clock small{font-size:12px}.symbol{font-size:42px;color:#edce8c;text-shadow:0 0 25px #f4c776}.envelope{position:relative;width:min(85vw,340px);height:210px;margin:100px auto 45px;background:#a65a66;border-radius:5px;perspective:900px;cursor:pointer;box-shadow:0 18px 60px #0007}.envelope .sheet{position:absolute;inset:12px 15px;background:#fff0d9;color:#7a3445;display:grid;place-items:center;transition:transform 1s .45s;border-radius:4px}.front{position:absolute;inset:0;background:linear-gradient(145deg,#793047,#b76c74);clip-path:polygon(0 0,50% 53%,100% 0,100% 100%,0 100%);z-index:2}.flap{position:absolute;inset:0;background:linear-gradient(#c17a80,#8e4053);clip-path:polygon(0 0,100% 0,50% 60%);transform-origin:top;transition:transform .7s;z-index:3}.seal{position:absolute;left:50%;top:53%;transform:translate(-50%,-50%);z-index:4;border-radius:50%;width:48px;height:48px;background:radial-gradient(#a64050,#60172d);border:2px solid #d6a56a;color:#f3ce91;display:grid;place-items:center;transition:opacity .3s}.opened .seal{opacity:0}.opened .flap{transform:rotateX(180deg);z-index:0}.opened .sheet{transform:translateY(-110px)}article{background:#fff0da;color:#4b2930;text-align:left;padding:clamp(22px,6vw,38px);border-radius:8px;box-shadow:0 15px 60px #0006;font-family:Georgia,serif}article h1{font-style:italic;font-size:30px}article p{opacity:0;animation:ink 1.1s forwards;line-height:1.7}#letter button{margin-top:22px}.shake{animation:shake .45s}.dim canvas{opacity:.25}canvas{transition:opacity .3s}#error{min-height:24px;color:#f1b6ba}#final{align-self:end;margin-bottom:8vh;text-shadow:0 2px 12px #160911}#final p{animation:appear 2s both}#final h1{animation:appear 2s 2s both;color:#f7d8a0}#galaxy{align-self:end;margin-bottom:7vh}#previewBadge{position:fixed;top:8px;right:10px;font:11px system-ui;color:#d8b27d;z-index:9}@keyframes appear{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}@keyframes ink{from{opacity:0;filter:blur(3px)}to{opacity:1;filter:none}}@keyframes shake{25%,75%{transform:translateX(-8px)}50%{transform:translateX(8px)}}@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+
+/* Flat compositing avoids Safari 3D stacking bugs. */
+.envelope{isolation:isolate;perspective:none;height:auto;aspect-ratio:1.6;margin:125px auto 38px;background:linear-gradient(145deg,#70273b,#9d4c5d);border-radius:7px;box-shadow:0 18px 60px #0007}
+.envelope .sheet{z-index:2;inset:10px 14px 12px;transform:translateY(0);transition:transform 1.05s .8s cubic-bezier(.2,.7,.2,1);box-shadow:0 3px 12px #0003}
+.front{z-index:3;border-radius:0 0 7px 7px;clip-path:polygon(0 0,50% 53%,100% 0,100% 100%,0 100%);background:linear-gradient(145deg,#70273e,#ad5969)}
+.flap{z-index:4;clip-path:polygon(0 0,100% 0,50% 60%);transform-origin:50% 0;transform:scaleY(1);transition:none;background:linear-gradient(#b36b76,#843347)}
+.seal{z-index:5;top:57%}
+.opened .flap{animation:unfold .75s .2s both;z-index:1;transform:scaleY(-1)}
+.opened .sheet{transform:translateY(-76%)}
+.opened .seal{opacity:0}
+@keyframes unfold{0%{transform:scaleY(1);z-index:4}49%{transform:scaleY(.015);z-index:4}50%{transform:scaleY(-.015);z-index:1}100%{transform:scaleY(-1);z-index:1}}
+@media(max-height:500px){.envelope{width:min(65vw,260px);margin:85px auto 18px}}
+#galaxy{touch-action:none}body.cosmos main{touch-action:auto;cursor:default}#galaxy .gesture{color:#d2aeb8;font-size:13px;margin:0 0 15px}
+#mail.departing .envelope{animation:mailDissolve .75s both}#mail.departing .muted{opacity:0;transition:opacity .4s}#letter.reveal article{animation:paperReveal 1.15s cubic-bezier(.16,.7,.25,1) both}#letter.reveal{animation:none}@keyframes mailDissolve{to{opacity:0;transform:translateY(-22px) scale(1.06);filter:blur(7px)}}@keyframes paperReveal{from{opacity:0;transform:translateY(25px) scale(.96);clip-path:inset(0 0 95% 0 round 8px)}to{opacity:1;transform:none;clip-path:inset(0 0 0 0 round 8px)}}#mailFx{z-index:8;pointer-events:none}
+.seal{box-shadow:0 3px 7px #31081799,inset 0 0 0 3px #a84b5c,inset 0 2px 5px #ffb1a355;text-shadow:0 1px 2px #41091b}.seal::after{content:'';position:absolute;inset:0;background:#350a19;clip-path:polygon(48% 0,55% 0,43% 24%,60% 40%,45% 59%,57% 77%,49% 100%,43% 100%,51% 77%,38% 59%,53% 40%,36% 24%);opacity:0}.breaking .seal{animation:sealCrack .52s both}.breaking .seal::after{animation:crackLine .52s both}.opened .seal{opacity:0;animation:none}.opened .flap{animation-delay:0s}.opened .sheet{transition-delay:.55s}@keyframes sealCrack{0%,20%{transform:translate(-50%,-50%) scale(1)}45%{transform:translate(-50%,-50%) rotate(-5deg) scale(1.09)}70%{transform:translate(-50%,-50%) rotate(4deg) scale(1.04);opacity:1}100%{opacity:0;transform:translate(-50%,-50%) scale(1.12)}}@keyframes crackLine{0%,15%{opacity:0;transform:scaleY(0);transform-origin:top}65%,100%{opacity:1;transform:scaleY(1)}}
+body{background:radial-gradient(ellipse at 50% 35%,#29234f,#080c24 75%);color:#f4efff}small,.muted{color:#c7c7e9}button{background:linear-gradient(110deg,#e4e9ff,#b9a2e8);color:#241b48}#clock b,.symbol,#final h1{color:#e4e7ff}.envelope{background:#283968}.front{background:linear-gradient(145deg,#172448,#455b91)}.flap{background:linear-gradient(#6476a8,#27345e)}.seal{background:radial-gradient(#a56ac7,#48265e);border-color:#d6dfff;color:#f2dfff}article{background:#eaeafaee;color:#28213f}#final{margin-bottom:2vh}#final h1{font-style:italic;text-shadow:0 0 20px #f4a8df}#final button{width:auto;padding:9px 14px;margin:4px;background:#ffffff20;color:white;border:1px solid #ffffff40}#final #love{font-size:30px;background:none;border:0}#intro h1{font-size:clamp(42px,15vw,100px);text-shadow:0 0 35px #d4c7ff}#beat{font-size:120px;color:#ff8fbd;text-shadow:0 0 50px #e971b9;display:inline-block}#next{animation:appear 2s both;animation-delay:8s}#resume button{margin:8px}#compliment{min-height:55px}body.cosmos{background:#080b20}#final{align-self:end;padding-top:45vh}#heartbeat{z-index:2} 
+/* Reading uses native page scrolling, independent of the galaxy. */
+html{overflow-x:hidden;touch-action:auto}body[data-stage="letter"] main{display:block;touch-action:pan-y;overflow:visible;padding: max(24px,env(safe-area-inset-top)) 16px max(36px,env(safe-area-inset-bottom))}#letter{margin:0 auto;width:min(100%,520px);touch-action:pan-y}#letter article{background:linear-gradient(145deg,#fff8ef,#f4eef8);color:#392b40;padding:clamp(22px,6vw,38px);border:1px solid #e8d8e8;border-radius:8px;box-shadow:0 15px 60px #0006;touch-action:pan-y;font-size:17px}#letter article small{color:#796681}#letter article h1{color:#54364f;font-size:30px}#letter article p{line-height:1.75;overflow-wrap:break-word}#letter #next{display:block;margin:24px auto 0;animation:appear 1.1s both;box-shadow:0 0 24px #c7a6ed55}body[data-stage="final"] main{touch-action:pan-y}#letter.reveal article{animation:appear 1.15s both}
+
+/* Birthday layout, with the New Year palette and native reading scroll. */
+#count,#gate,#resume{background:none;padding:0;border-radius:0;backdrop-filter:none}
+#clock div{border-color:#d6dfff33}input{border-color:#a6a8d1}#error{color:#f1b6da}
+#gate{animation:appear 1.5s ease both}#gate input{font-size:16px}
+#resume button{margin:8px auto;display:block}
+#letter article{background:#fff0da;color:#4b2930;border:0;border-radius:8px;font-size:16px;line-height:1.7}
+#letter article h1{color:#4b2930}#letter article small{color:#8b6570}
+#letter article p{line-height:1.7}#letter #next{margin-top:22px}
+.envelope .sheet{background:#fff0da;color:#54364f}.seal{box-shadow:0 3px 7px #24103899,inset 0 0 0 3px #9363b0,inset 0 2px 5px #e6c6ff55}
+
+/* Video reference: violet night, ivory-lilac stationery, gold controls. */
+body{background:radial-gradient(ellipse at 75% 38%,#29263e 0%,#171625 38%,#10101b 75%);color:#e9e5ef}
+main{padding-left:22px;padding-right:22px}section{width:min(100%,480px)}
+button{background:linear-gradient(180deg,#f9e6a3,#e7c56e);color:#29231d;font:600 16px system-ui,sans-serif;box-shadow:0 3px 18px #e6c46b25;border:1px solid #f5df9a;max-width:none;padding:14px 20px}
+#gate .symbol{display:none}#gate h1{font-size:clamp(23px,6vw,32px);color:#ddd7e5;margin:0 0 12px}#gate p:not(#error){font:500 23px/1.35 Caveat,'Bradley Hand',cursive;color:#aaa0b9}#gate input{background:#24223388;border:1px solid #39364b;border-radius:12px;max-width:none;color:#eee8f5;padding:15px}#gate form{width:100%;margin:auto}#gate{max-width:360px}
+.envelope{width:min(68vw,300px);aspect-ratio:1.47;background:#dedbe7;border-radius:6px;box-shadow:0 12px 40px #0005;margin:45px auto 28px}.envelope .sheet{background:#f0edf5;color:#76628d}.front{background:linear-gradient(145deg,#eeebf3,#d0cbdc);clip-path:polygon(0 0,50% 52%,100% 0,100% 100%,0 100%)}.front:after{content:'';position:absolute;inset:0;background:linear-gradient(145deg,#d9d5e4,#f2eff6);clip-path:polygon(0 100%,50% 44%,100% 100%)}.flap{background:linear-gradient(170deg,#f0edf5,#cbc5d8);clip-path:polygon(0 0,100% 0,50% 59%)}.seal{width:44px;height:44px;background:radial-gradient(circle at 35% 30%,#9173b2,#50366f 75%);border:2px solid #8263a4;box-shadow:0 3px 7px #30223e66,inset 0 0 0 3px #a18ab444;color:#e3d6f1}.seal:after{background:#39244e}#mail .muted{font:500 22px Caveat,'Bradley Hand',cursive;color:#b9adc9}#mail .introline{font:500 25px Caveat,'Bradley Hand',cursive;color:#e0d9eb}
+body[data-stage="letter"] main{padding: max(22px,env(safe-area-inset-top)) 22px max(30px,env(safe-area-inset-bottom))}#letter article{background:linear-gradient(180deg,#e7e4ee,#f1edf5 49%,#dcd7e4 50%,#eeebf3 51%,#e6e2ec);border-radius:16px;padding:26px 24px;color:#292330;box-shadow:0 8px 28px #0003;font:500 23px/1.38 Caveat,'Bradley Hand',cursive}#letter article small{font:500 21px Caveat,'Bradley Hand',cursive;color:#8b719f}#letter article h1{font:400 32px/1.2 Georgia,serif;color:#292330;margin:18px 0}#letter article p{line-height:1.38;margin:0 0 17px}#letter #next{margin:22px auto 0;width:100%;box-shadow:0 4px 20px #e7c56e33}#clock div{background:#ffffff06;border-color:#ffffff16}#clock b{color:#f3dda2}#final h1{color:#eee7f6}#final button:not(#love){background:linear-gradient(180deg,#f9e6a3,#e7c56e);color:#29231d;border-color:#f5df9a}#final #love{display:inline;width:auto;padding:0 4px;box-shadow:none}
+
+/* Reference layout: compact centered stationery, no dashboard controls. */
+body,body.cosmos{background:radial-gradient(ellipse at 82% 32%,#302b43 0%,#1b192b 30%,#11101d 67%,#10101b 100%)}
+main{padding: max(20px,env(safe-area-inset-top)) 16px max(24px,env(safe-area-inset-bottom))}section{width:min(100%,420px)}
+.hand{font:500 24px/1.3 Caveat,'Bradley Hand',cursive;color:#c5b9d1}
+#gate{max-width:330px}#gate h1{font-size:25px}#gate p:not(#error){font-size:21px;margin:8px 0 24px}#gate input{background:#1b1929;border:1px solid #2e2a40;margin:0 0 12px}#gate #error{margin:8px 0 0}
+button{border-radius:999px;background:linear-gradient(#f8e6a4,#e8c66f);min-height:44px;font-size:15px;box-shadow:0 4px 16px #e6c46b20}
+#mail .introline,#mail .muted{font-size:20px;opacity:.85}.envelope{width:min(67vw,290px);aspect-ratio:1.47;margin:25px auto 20px}.seal{width:46px;height:46px;top:54%}
+#letter{max-width:420px}body[data-stage="letter"] main{display:grid;place-items:center;min-height:100dvh;padding: max(16px,env(safe-area-inset-top)) 16px max(16px,env(safe-area-inset-bottom))}#letter article{max-height:calc(100dvh - 112px - env(safe-area-inset-top) - env(safe-area-inset-bottom));overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;touch-action:pan-y;background:linear-gradient(180deg,#e9e6ef,#f1edf5 49.5%,#dcd7e4 50%,#eeebf3 50.8%,#e6e2ec);border-radius:12px;padding:24px 20px;font-size:23px;line-height:1.38}#letter article p{animation:none;opacity:1}#letter #next{margin:14px auto 0}#letter article h1{font-size:29px}#galaxy{align-self:end;margin-bottom:12vh}#galaxy #morph{width:auto;padding:12px 25px}#final{padding-top:48vh;margin:0;align-self:end}#final h1{font-size:24px;margin:8px 0}#final p{font-size:15px;margin:8px 0}#final #share{width:100%;margin:12px 0 0}#compliment:empty{display:none}#clock div{background:none;border:0}#count .symbol{display:none}#ready button{margin-top:24px}
+
+/* Smoother, coordinated screens with a persistent night backdrop. */
+html{background:#12101f}
+body,body.cosmos{background:radial-gradient(ellipse at 79% 27%,#302843 0%,#1d1a2e 34%,#13121f 70%,#100f19 100%);background-attachment:fixed}
+main section{animation:none}
+main section.entering{animation:screenIn .72s cubic-bezier(.16,1,.3,1) both}
+main section.leaving{animation:screenOut .30s cubic-bezier(.4,0,.7,1) both;pointer-events:none}
+@keyframes screenIn{from{opacity:0;transform:translateY(12px) scale(.985)}to{opacity:1;transform:none}}
+@keyframes screenOut{from{opacity:1;transform:none}to{opacity:0;transform:translateY(-8px) scale(.985)}}
+#gate.entering{animation:screenIn .8s cubic-bezier(.16,1,.3,1) both}
+#gate h1{line-height:1.3}
+#gate p:not(#error){color:#c3b6d2}
+#gate input{outline:none;transition:border-color .22s,box-shadow .22s}
+#gate input:focus{border-color:#9c85bd;box-shadow:0 0 0 4px #aa92cf22}
+button{transition:transform .18s ease,filter .2s ease,box-shadow .24s; -webkit-tap-highlight-color:transparent}
+button:active{transform:scale(.97);filter:brightness(.96)}
+button:focus-visible,.envelope:focus-visible{outline:2px solid #e8d4ff;outline-offset:4px}
+button:disabled{opacity:.65;pointer-events:none}
+.envelope{transition:filter .25s ease;filter:drop-shadow(0 10px 24px #15112055)}
+.envelope .sheet{transition:transform 1.15s .55s cubic-bezier(.19,.8,.25,1)}
+#mail.departing .envelope{animation:mailDissolve .6s cubic-bezier(.32,0,.7,1) both}
+#letter.reveal article{animation:none}
+#letter.reveal.entering{animation:screenIn .72s cubic-bezier(.16,1,.3,1) both}
+#letter.reveal.leaving{animation:screenOut .30s cubic-bezier(.4,0,.7,1) both}
+#letter article{background:linear-gradient(155deg,#f6f1f8,#ede9f4 82%,#e9e3ef);scrollbar-width:thin;scrollbar-color:#b9a7ce transparent;overscroll-behavior:contain;color:#332c40;box-shadow:0 14px 40px #09071450;border:1px solid #fff9}
+#letter article small{color:#7a638d}
+#letter article p{margin-bottom:17px}
+#letter #next{animation:none}
+body[data-stage="galaxy"] main{touch-action:none;overscroll-behavior:none;cursor:grab}
+body[data-stage="galaxy"] main:active{cursor:grabbing}
+#galaxy #morph{min-width:132px}
+#final{max-width:420px;padding-top:45dvh}
+#final h1{font-size:clamp(22px,6vw,29px);line-height:1.25;color:#f5eafc;text-shadow:0 0 24px #c28bdc55;animation:none}
+#final p{animation:none}
+#final #love{min-height:0;box-shadow:none}
+#final #share{max-width:290px}
+#final>*{transition:opacity .8s ease,transform .8s cubic-bezier(.16,1,.3,1)}
+body.morphing #final>*{opacity:0;transform:translateY(10px);pointer-events:none}
+#compliment:not(:empty){min-height:0;color:#e5c4f4;font-size:16px;line-height:1.4;padding:8px 0}
+#count .symbol{display:block;color:#ecd7a8}
+@media(prefers-reduced-motion:reduce){main section.entering,main section.leaving,#letter.reveal.entering,#letter.reveal.leaving{animation:none}#final>*{transition:none}}
+
+body[data-stage="galaxy"],body[data-stage="final"]{background:radial-gradient(ellipse at 48% 39%,#15182b 0%,#0d0e1c 48%,#070810 100%)}
+body[data-stage="galaxy"] #morph{box-shadow:0 6px 25px #e6c46b24}
+
+/* The final portrait is reversible by drag; all point lights stay white. */
+body[data-stage="final"] main{touch-action:none;overscroll-behavior:none;cursor:grab}
+body[data-stage="final"] main:active{cursor:grabbing}
+#final .reverseHint{font:13px/1.4 system-ui,sans-serif;color:#c5bdd7;margin:12px auto 4px;max-width:280px}
+#galaxy #morph:disabled{opacity:.42;pointer-events:none}
+
+/* Final actions stay compact; the portrait itself remains a dedicated gesture area. */
+body[data-stage="final"] main{touch-action:pan-y;cursor:default;overscroll-behavior:auto}
+#portraitGesture{display:none;position:fixed;inset:0 0 auto;height:43dvh;z-index:3;touch-action:none;cursor:grab}
+body[data-stage="final"] #portraitGesture{display:block}
+#portraitGesture:active{cursor:grabbing}
+#final{padding-top:43dvh;margin-bottom:0}
+#final .finalActions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;max-width:380px;margin:12px auto 0}
+#final .finalActions button{width:100%;margin:0;padding:10px 8px;min-height:44px;font-size:13px;line-height:1.2}
+#final #savePortrait{grid-column:1/-1}
+#final #actionStatus{font:13px/1.35 system-ui,sans-serif;color:#f0d7a1;min-height:18px;margin:5px 0 0}
+#final #actionStatus:empty{display:none}
+#final .reverseHint{margin-top:7px}
+@media(max-height:650px){#final{padding-top:41dvh}#portraitGesture{height:39dvh}#final h1{font-size:20px}#final .reverseHint{font-size:12px}}
+@media(pointer:coarse){button{touch-action:manipulation;min-height:44px}#letter article{overscroll-behavior:contain}article p{animation-name:appear}#mail.departing .envelope{animation-name:mobileMailOut} }
+@keyframes mobileMailOut{to{opacity:0;transform:translateY(-22px)}}
+</style></head><body><canvas id="mailFx" aria-hidden="true"></canvas><canvas id="sky" aria-hidden="true"></canvas><main>
+<section id="count"><div class="symbol">✧</div><h1>Для тебя, Поля ♡</h1><p class="muted">До нашего первого Нового года осталось...</p><div id="clock"></div><p>Тебя ждёт маленький новогодний подарок...</p><small>1 января 2027</small></section>
+<section id="ready" hidden><h1>С Новым годом, Поля!</h1><p class="hand">Это тебе, любимая…</p><button id="begin">Продолжить</button></section><section id="resume" hidden><h1>С возвращением, Поля ♡</h1><button id="continueSaved">Продолжить</button><button id="restart">Начать сначала</button></section><section id="gate" hidden><h1>Эта эмоция закрыта словом</h1><p>Кто стал моим самым главным подарком уходящего года?</p><form id="answer"><input id="word" aria-label="Секретное слово" placeholder="Секретное слово..." autocomplete="off" required><button>Открыть</button></form><p id="error" role="status"></p></section>
+<section id="mail" hidden><p class="introline">Для самой особенной девушки в моей Вселенной…</p><div class="envelope" id="env" role="button" tabindex="0" aria-label="Открыть конверт"><div class="sheet">Для Полины ♡</div><div class="front"></div><div class="flap"></div><div class="seal">♥</div></div><p class="muted">Открой, любимая. Внутри — частичка моего сердца ❤️</p></section>
+<section id="letter" hidden><article><small>Моей любимой Поле, с бесконечной любовью…</small><h1>Ну что, Поль… ❤️</h1><p>Ты правда думала, что я ограничусь обычным поздравлением с Новым годом? Просто напишу пару слов, отправлю сердечко, и на этом всё? А вот и нет. Для тебя я приготовил кое-что особенное…</p><p>Это наш первый Новый год вместе, и мне хочется, чтобы он запомнился нам обоим.</p><p>Знаешь, иногда я вспоминаю, как мы впервые познакомились в ДК. Тогда ты была для меня просто обычной девочкой, и я даже представить не мог, что спустя некоторое время буду писать тебе такое письмо. За это время многое изменилось. Мы стали намного ближе, лучше узнали друг друга, и постепенно ты стала для меня невероятно дорогим человеком.</p><p>Я никогда не забуду тот вечер 23 декабря, когда ты на дискотеке призналась, что тоже меня любишь. Если бы ты только знала, насколько сильно я тогда удивился. Я просто остался в шоке, не знал, что сказать, и до конца не мог поверить, что это действительно происходит. Но в тот момент я был невероятно счастлив.</p><p>С того вечера прошло всего несколько дней. Вроде бы совсем немного, но я безумно рад, что мы вместе.</p><p>Поль, мне очень многое в тебе нравится. Твои глаза, твоя улыбка, твой голос, твой характер. Мне нравится, как ты заботишься обо мне. Мне нравится просто находиться рядом с тобой. Даже если мы ничего особенного не делаем, мне всё равно хорошо, потому что рядом именно ты.</p><p>Когда мы вместе, время летит невероятно быстро. А когда мы расходимся, мне уже хочется снова тебя увидеть. Иногда мне хочется просто остановить время, чтобы побыть рядом с тобой ещё немного.</p><p>В новом году я хочу пожелать тебе, чтобы все твои мечты сбывались, чтобы ты никогда не сомневалась в себе, чтобы у тебя всё получалось и чтобы на твоём лице как можно чаще появлялась та самая улыбка, которую я так люблю.</p><p>Я хочу, чтобы ты всегда чувствовала себя любимой. Чтобы даже в самые трудные моменты ты знала, что у тебя есть человек, которому ты небезразлична, который готов выслушать тебя, поддержать и просто побыть рядом.</p><p>Мне хочется ещё столько всего пережить вместе с тобой. Гулять, обниматься, смеяться над всякой ерундой, разговаривать обо всём на свете и создавать наши маленькие воспоминания. Хочется, чтобы спустя много лет мы могли вспоминать эти моменты с улыбкой.</p><p>Конечно, не всегда всё будет идеально. Возможно, мы будем иногда спорить, обижаться друг на друга или не понимать друг друга. Но мне хочется, чтобы мы учились понимать друг друга и вместе справлялись с любыми трудностями.</p><p>Я очень хочу, чтобы эти первые дни вместе стали лишь маленьким началом нашей большой истории.</p><p>Самое прекрасное, что подарил мне уходящий 2026 год, — это то, что мы стали вместе. И я очень хочу, чтобы 2027 год подарил нам ещё больше счастливых моментов. Спасибо тебе за то, что ты появилась в моей жизни. Спасибо за твою улыбку, заботу, внимание и за все моменты, которые мы проводим вместе.</p><p>И знаешь, если бы мне два года назад сказали, что та самая девочка из ДК станет моей любимой девушкой, я бы, наверное, не поверил. А сейчас я невероятно рад, что всё сложилось именно так.</p><p>Из миллиардов людей на этой огромной планете я встретил именно тебя. И я очень этому рад.</p><p>Будь самой счастливой, Поля. Никогда не забывай, какая ты замечательная и насколько много ты для меня значишь.</p><p>Надеюсь, этот небольшой сюрприз заставил тебя улыбнуться. Я очень старался сделать его особенным, ведь он предназначен для особенного для меня человека.</p><p>И если в эту новогоднюю ночь ты действительно подумала, что я забыл тебя поздравить, то теперь ты знаешь, как сильно ошибалась. :)</p><p><strong>Я очень сильно тебя люблю, Поль.</strong></p><p><strong>С Новым годом, моя любимая! ❤️</strong></p></article><button id="next">Дальше 🤍</button></section>
+<section id="galaxy" hidden><button id="morph">Нажми!</button></section><section id="final" hidden><p id="finalCaption">Мой самый главный подарок 2026 года — ты.</p><h1>Я люблю тебя, Поля. С Новым годом, моя любимая! <button id="love" aria-label="Сюрприз">❤️</button></h1><p id="compliment" aria-live="polite"></p><p class="reverseHint">Проведи пальцем, чтобы снова раскрыть галактику</p><div class="finalActions"><button id="replay">Начать сначала</button><button id="copyLetter">Скопировать письмо</button><button id="savePortrait">Сохранить портрет</button></div><p id="actionStatus" role="status" aria-live="polite"></p></section><div id="portraitGesture" aria-hidden="true"></div></main><audio id="solas" src="solas.m4a" preload="metadata" playsinline></audio><script> 
+const $=id=>document.getElementById(id);let stage='count',started=0,portrait=null;const mobile=matchMedia('(pointer:coarse)').matches||/Android/i.test(navigator.userAgent);const particleMin=mobile?3000:6000,particleMax=mobile?10500:25000;const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let transitionTo=null, rendered=false;
+const music=$('solas');let musicEnabled=false,musicTimer=null;
+function playMusic(){if(!musicEnabled){musicEnabled=true;music.currentTime=0;} if(music.paused&&musicTimer===null)music.play().catch(()=>{});}
+function stopMusic(){musicEnabled=false;clearTimeout(musicTimer);musicTimer=null;music.pause();music.currentTime=0;}
+music.addEventListener('ended',()=>{if(!musicEnabled)return;musicTimer=setTimeout(()=>{musicTimer=null;if(musicEnabled){music.currentTime=0;music.play().catch(()=>{});}},10000);});
+document.addEventListener('click',()=>{if(musicEnabled&&music.paused&&!music.ended&&musicTimer===null)music.play().catch(()=>{});});
+
+function commitScreen(s){
+  const previous=stage; stage=s;document.body.dataset.stage=s;
+  document.body.classList.toggle('cosmos',['galaxy','final'].includes(s));
+  started=performance.now();
+  document.querySelectorAll('main section').forEach(e=>{e.hidden=e.id!==s;e.classList.remove('leaving','entering');e.inert=e.id!==s});
+  window.scrollTo(0,0);
+  if(s==='letter')$('letter').querySelector('article').scrollTop=0;
+  if(['gate','mail','letter','galaxy','final'].includes(s))try{localStorage.setItem('polinaNY2027-v7-test',s)}catch(e){}
+  if(s==='galaxy'||s==='final'){morphFrom=blend;morphAt=performance.now();morphDuration=s==='final'?5000:2300}
+  if(s==='galaxy')$('morph').disabled=blend>.01;
+  if(s==='final'){$('final').inert=!reduced;document.body.classList.toggle('morphing',!reduced)}
+  else document.body.classList.remove('morphing');
+  rendered=true;transitionTo=null;
+  if(!reduced){const el=$(s);el.classList.add('entering');setTimeout(()=>{if(stage===s)el.classList.remove('entering')},760)}
+}
+function show(s){
+  if(!$(s)||transitionTo||rendered&&s===stage)return;
+  if(!rendered||reduced||stage==='count'&&s==='ready'){commitScreen(s);return}
+  transitionTo=s; const el=$(stage);
+  el.inert=true;el.classList.remove('entering');el.classList.add('leaving');
+  setTimeout(()=>commitScreen(s),300)
+}
+const target=Date.parse('2027-01-01T00:00:00+03:00');function tick(){if(stage!=='count')return;let n=Math.max(0,Math.ceil((countEnd-Date.now())/1000));if(!n){show('ready');return}let a=[Math.floor(n/86400),Math.floor(n/3600)%24,Math.floor(n/60)%60,n%60];$('clock').innerHTML=a.map((v,i)=>`<div><b>${String(v).padStart(2,'0')}</b><small>${['Дней','Часов','Минут','Секунд'][i]}</small></div>`).join('')}let countEnd=Date.now()-1000;setInterval(tick,1000);$('answer').onsubmit=e=>{e.preventDefault();if($('word').value.trim().toLowerCase()==='я'){playMusic();show('mail')}else{$('error').textContent='Попробуй ещё раз ❤️';$('word').classList.remove('shake');void $('word').offsetWidth;$('word').classList.add('shake');document.body.classList.add('dim');setTimeout(()=>document.body.classList.remove('dim'),650)}};let opened=false;
+const fx=$('mailFx'),fc=fx.getContext('2d');
+function openMail(){if(opened)return;opened=true;const env=$('env'),mail=$('mail');env.classList.add('breaking');mail.querySelector('.muted').textContent='Письмо открывается…';
+if(matchMedia('(prefers-reduced-motion: reduce)').matches){show('letter');return}
+const r=env.getBoundingClientRect(),sr=env.querySelector('.seal').getBoundingClientRect(),cx=sr.left+sr.width/2,cy=sr.top+sr.height/2,d=Math.min(devicePixelRatio||1,mobile?1:1.5);fx.width=innerWidth*d;fx.height=innerHeight*d;fc.setTransform(d,0,0,d,0,0);const W=innerWidth,H=innerHeight,begin=performance.now(),colors=['#fff2d6','#e6d9ff','#f4c9ef','#fff8f8'];
+const particles=Array.from({length:420},(_,i)=>{let a=Math.random()*Math.PI*2,v=35+Math.random()*180;return {a,v,x:cx+(Math.random()-.5)*r.width,y:cy+(Math.random()-.5)*r.height,delay:i<100?.46:1.68+Math.random()*.65,life:i<100?1.1+Math.random()*.8:1.4+Math.random()*.7,size:.7+Math.random()*2.2,color:colors[i%4],first:i<100}});
+const shards=Array.from({length:28},(_,i)=>{const a=i/28*Math.PI*2, b=a+.17+Math.random()*.1, rad=sr.width*.5;return {a,b,rad,v:45+Math.random()*110,spin:(Math.random()-.5)*12,life:.65+Math.random()*.65,color:['#51386e','#8467a7','#b8a3d2','#e1d3ee'][i%4]}});let switched=false,departed=false,unsealed=false;function animate(now){let t=(now-begin)/1000;fc.clearRect(0,0,W,H);if(t>=.52&&!unsealed){unsealed=true;env.classList.add('opened')}if(t>2.15&&!departed){departed=true;mail.classList.add('departing')}if(t>2.68&&!switched){switched=true;$('letter').classList.add('reveal');show('letter');document.querySelectorAll('article p').forEach((p,i)=>p.style.animationDelay=(.55+i*.32)+'s')}
+for(const q of shards){const u=t-.46;if(u<0||u>q.life)continue;const f=u/q.life;fc.save();fc.translate(cx+Math.cos(q.a)*q.v*u,cy+Math.sin(q.a)*q.v*u+95*u*u);fc.rotate(q.spin*u);fc.globalAlpha=1-f*f;fc.fillStyle=q.color;fc.strokeStyle='#d5c8ec';fc.lineWidth=.65;fc.beginPath();fc.moveTo(Math.cos(q.a)*q.rad*.12,Math.sin(q.a)*q.rad*.12);fc.lineTo(Math.cos(q.a)*q.rad,Math.sin(q.a)*q.rad);fc.lineTo(Math.cos(q.b)*q.rad,Math.sin(q.b)*q.rad);fc.lineTo(Math.cos(q.b)*q.rad*.38,Math.sin(q.b)*q.rad*.38);fc.closePath();fc.fill();fc.stroke();fc.restore()}for(const p of particles){let u=t-p.delay;if(u<0||u>p.life)continue;let f=u/p.life,alpha=Math.min(1,f*12)*Math.pow(1-f,1.35);let x=(p.first?cx:p.x)+Math.cos(p.a)*p.v*u,y=(p.first?cy:p.y)+Math.sin(p.a)*p.v*u-u*38;fc.globalAlpha=alpha;fc.fillStyle=p.color;fc.beginPath();fc.arc(x,y,p.size*(1-f*.5),0,Math.PI*2);fc.fill();if(p.size>2.4){fc.globalAlpha=alpha*.22;fc.fillRect(x-5,y-.5,10,1);fc.fillRect(x-.5,y-5,1,10)}}fc.globalAlpha=1;if(t<4.8)requestAnimationFrame(animate);else fc.clearRect(0,0,W,H)}requestAnimationFrame(animate)}
+$('env').onclick=openMail;$('env').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openMail()}};$('next').onclick=()=>{show('galaxy')};$('morph').onclick=()=>{if(transitionTo||blend>.015)return;$('morph').disabled=true;show('final')};
+const c=$('sky'),ctx=c.getContext('2d');let w,h;function resize(){w=innerWidth;h=innerHeight;let d=Math.min(devicePixelRatio||1,mobile?1:1.5);c.width=w*d;c.height=h*d;ctx.setTransform(d,0,0,d,0,0)}resize();addEventListener('resize',resize);const stars=Array.from({length:mobile?160:320},()=>[Math.random(),Math.random(),Math.random(),Math.random()*6]);const rand=()=>Math.random(), normal=()=>Math.sqrt(-2*Math.log(Math.max(1e-8,rand())))*Math.cos(6.283185*rand());
+const palette=['#dceaff','#fff7e7','#a6c4ff','#e1d9ff','#ffc6de','#ffffff'];
+// A logarithmic two-arm spiral with a central bulge, extended disk and faint stellar halo.
+const TAU=Math.PI*2;
+const clamp=(v,lo,hi)=>Math.max(lo,Math.min(hi,v));
+const armPhase=r=>2.45*Math.log((r+.065)/.30);
+const coldStars=['#a6c6ff','#c6d9fd','#ecedff','#e4d7f8','#fff5e3'];
+const warmStars=['#fff5de','#ffe6bb','#edc58e','#fffff6'];
+const pinkStars=['#dab5e5','#f1bfdc','#cdb2ff'];
+const pick=arr=>arr[Math.floor(rand()*arr.length)];
+const pts=Array.from({length:particleMax},(_,i)=>{
+ const kind=rand();
+ let x,y,z,r,brightness,colour,size;
+ if(kind<.19){
+  // Roughly ellipsoidal, centrally concentrated old-star population.
+  r=Math.pow(rand(),1.7)*.29;
+  let a=rand()*TAU, u=rand()*2-1;
+  x=Math.cos(a)*r*Math.sqrt(1-u*u);y=Math.sin(a)*r*Math.sqrt(1-u*u);z=u*r*.70;
+  brightness=.32+rand()*.53;colour=pick(warmStars);size=.45+Math.pow(rand(),3)*1.3;
+ }else if(kind<.25){
+  // A sparse three-dimensional halo, much fainter than the disk.
+  r=Math.pow(rand(),.7)*1.06;let a=rand()*TAU,u=rand()*2-1;
+  x=Math.cos(a)*r*Math.sqrt(1-u*u);y=Math.sin(a)*r*Math.sqrt(1-u*u);z=u*r*.49;
+  brightness=.07+rand()*.22;colour=pick(coldStars);size=.25+rand()*.38;
+ }else{
+  r=.10+Math.pow(rand(),.86)*.90;
+  const arm=rand()<.5?0:Math.PI;
+  const a=kind<.87?armPhase(r)+arm+normal()*(.09+.19*r):rand()*TAU;
+  x=Math.cos(a)*r;y=Math.sin(a)*r;
+  z=normal()*(.015+.025*(1-r))+(r>.8?normal()*.012:0);
+  brightness=(.18+Math.pow(rand(),1.65)*.75)*(1-r*.35);
+  colour=r<.24?pick(warmStars):rand()<.14?pick(pinkStars):pick(coldStars);
+  size=.35+Math.pow(rand(),3)*1.45;
+ }
+ const heart=rand()*TAU,hr=Math.sqrt(rand());
+ return {x,y,z,r,hx:16*Math.pow(Math.sin(heart),3)/19*hr,hy:-(13*Math.cos(heart)-5*Math.cos(2*heart)-2*Math.cos(3*heart)-Math.cos(4*heart))/19*hr,size,brightness,color:colour};
+});
+// Build a low-resolution translucent nebula/dust texture once, not every frame.
+// Its coordinate system matches the logarithmic arms above, allowing it to rotate with the stars.
+function hash2(x,y){let n=Math.imul(x,374761393)+Math.imul(y,668265263);n=Math.imul(n^(n>>>13),1274126177);return((n^(n>>>16))>>>0)/4294967295}
+function noise2(x,y){let ix=Math.floor(x),iy=Math.floor(y),u=x-ix,v=y-iy;u=u*u*(3-2*u);v=v*v*(3-2*v);let a=hash2(ix,iy),b=hash2(ix+1,iy),c=hash2(ix,iy+1),d=hash2(ix+1,iy+1);return (a+(b-a)*u)*(1-v)+(c+(d-c)*u)*v}
+function fbm(x,y){return noise2(x,y)*.52+noise2(x*2.7+17,y*2.7-9)*.26+noise2(x*6.4-5,y*6.4+3)*.14+noise2(x*15+11,y*15)*.08}
+const diskTexture=document.createElement('canvas');diskTexture.width=diskTexture.height=mobile?256:512;
+const D=diskTexture.width;const dc=diskTexture.getContext('2d'),texture=dc.createImageData(D,D);
+for(let py=0;py<D;py++)for(let px=0;px<D;px++){
+ const x=(px+.5-D/2)/(D*.4765625),y=(py+.5-D/2)/(D*.4765625),r=Math.hypot(x,y);if(r>1.045)continue;
+ const n=fbm(x*12,y*12),fine=fbm(x*38+5,y*38-7);
+ const a=Math.atan2(y,x)-armPhase(r);
+ const ridge=(1+Math.cos(2*(a+(n-.5)*.24)))*.5;
+ const arms=Math.pow(ridge,10)*(.40+.60*n),wide=Math.pow(ridge,3)*.26;
+ const lane=Math.exp(-Math.pow(Math.sin(a-.21-(fine-.5)*.20)/(.105+r*.035),2));
+ const fall=Math.exp(-r*1.7)*clamp((1.045-r)*7,0,1);
+ const inner=Math.exp(-r*r/.015),dust=1-.78*lane*clamp((r-.08)*8,0,1)*clamp(fine*1.5,0,1);
+ const density=(arms+wide+.055)*fall*dust*(.37+n*.9)+inner*.70;
+ const heat=clamp(inner*1.2+Math.exp(-r*4)*.36,0,1);
+ const pink=Math.pow(Math.max(0,(fine-.43)*2.1),2)*arms;
+ const k=(py*D+px)*4;
+ texture.data[k]=clamp(87+heat*168+pink*110,0,255);
+ texture.data[k+1]=clamp(118+heat*112+pink*24,0,255);
+ texture.data[k+2]=clamp(192+heat*40+pink*58,0,255);
+ texture.data[k+3]=clamp(density*205,0,235);
+}
+dc.putImageData(texture,0,0);
+// Soft additive star halos and a warm, concentrated galactic nucleus.
+function makeLight(stops){const a=document.createElement('canvas');a.width=a.height=96;const c=a.getContext('2d'),g=c.createRadialGradient(48,48,0,48,48,48);stops.forEach(([pos,col])=>g.addColorStop(pos,col));c.fillStyle=g;c.fillRect(0,0,96,96);return a}
+const coreLight=makeLight([[0,'rgba(255,255,242,1)'],[.065,'rgba(255,248,213,.93)'],[.18,'rgba(255,220,165,.50)'],[.45,'rgba(224,150,106,.13)'],[1,'rgba(120,90,170,0)']]);
+const blueLight=makeLight([[0,'rgba(238,247,255,.9)'],[.11,'rgba(173,209,255,.38)'],[.42,'rgba(116,155,255,.09)'],[1,'rgba(80,110,255,0)']]);
+const roseLight=makeLight([[0,'rgba(255,227,245,.75)'],[.14,'rgba(235,154,211,.26)'],[.48,'rgba(165,85,200,.06)'],[1,'rgba(120,60,200,0)']]);
+const glow=document.createElement('canvas');glow.width=glow.height=64;const gc=glow.getContext('2d'),gg=gc.createRadialGradient(32,32,0,32,32,32);gg.addColorStop(0,'rgba(255,235,200,.65)');gg.addColorStop(.15,'rgba(255,190,135,.23)');gg.addColorStop(.5,'rgba(155,100,180,.07)');gg.addColorStop(1,'rgba(100,100,200,0)');gc.fillStyle=gg;gc.fillRect(0,0,64,64);
+let img=new Image();img.onload=()=>{let b=document.createElement('canvas');b.width=100;b.height=130;let x=b.getContext('2d');let scale=Math.min(100/img.width,130/img.height);x.drawImage(img,(100-img.width*scale)/2,(130-img.height*scale)/2,img.width*scale,img.height*scale);let data=x.getImageData(0,0,100,130).data;let arr=[];for(let y=0;y<130;y++)for(let i=0;i<100;i++){let k=(y*100+i)*4;let lum=(data[k]+data[k+1]+data[k+2])/765;if(data[k+3]>100&&Math.random()<.85)arr.push([i/100-.5,y/130-.5,lum,`rgb(${data[k]},${data[k+1]},${data[k+2]})`])}if(arr.length)portrait=arr};img.src='portrait.jpg';let yaw=0,tilt=.70,velocity=0,drag=null,spin=0;
+const surface=document.querySelector('main');
+surface.addEventListener('pointerdown',e=>{
+ if(!['galaxy','final'].includes(stage)||transitionTo||e.target.closest('button,input')||drag||e.button>0)return;
+ drag={id:e.pointerId,x:e.clientX,y:e.clientY,startX:e.clientX,startY:e.clientY,t:performance.now(),reverse:stage==='final',moved:false};velocity=0;
+ surface.setPointerCapture(e.pointerId)
+});
+surface.addEventListener('pointermove',e=>{
+ if(!drag||drag.id!==e.pointerId||!['galaxy','final'].includes(stage))return;
+ let dx=e.clientX-drag.x,dy=e.clientY-drag.y,dt=Math.max(8,performance.now()-drag.t);
+ if(!drag.moved&&Math.hypot(e.clientX-drag.startX,e.clientY-drag.startY)>10){
+  drag.moved=true;
+  if(drag.reverse&&stage==='final'&&!transitionTo)show('galaxy');
+ }
+ if(drag.moved){yaw+=dx*.009;tilt=Math.max(-1.35,Math.min(1.35,tilt+dy*.006));velocity=Math.max(-.012,Math.min(.012,dx*.009/dt))}
+ drag.x=e.clientX;drag.y=e.clientY;drag.t=performance.now()
+});
+function release(e){if(drag&&drag.id===e.pointerId){if(performance.now()-drag.t>100)velocity=0;drag=null}}
+surface.addEventListener('pointerup',release);surface.addEventListener('pointercancel',release);surface.addEventListener('lostpointercapture',release);
+let blend=0,morphFrom=0,morphAt=0,morphDuration=5000,last=0,activeParticles=mobile?6000:10500,frames=0,frameCost=0,cosmicFade=0,previousCosmic=false,frameInterval=1000/(mobile?30:45);
+const ease=x=>x*x*(3-2*x);
+function draw(t){
+ requestAnimationFrame(draw);
+ if(document.hidden||t-last<(['galaxy','final'].includes(stage)?frameInterval:1000/15)-1)return;
+ const costStart=performance.now(),dt=Math.min(80,t-last||16);last=t;
+ const cosmic=['galaxy','final'].includes(stage);
+ if(cosmic&&!previousCosmic){cosmicFade=0;frames=0;frameCost=0}
+ previousCosmic=cosmic;cosmicFade=Math.min(1,cosmicFade+dt/850);
+ if(!cosmic){blend=0;morphFrom=0}
+ if(!drag&&!reduced){spin+=dt*.00012*(1-blend);yaw+=velocity*dt;velocity*=Math.pow(.94,dt/32)}
+ ctx.globalAlpha=1;ctx.clearRect(0,0,w,h);
+ for(let st of stars){
+  ctx.globalAlpha=.22+.55*(.5+.5*Math.sin(t*.00065+st[3]));ctx.fillStyle='#ffffff';
+  let sz=st[2]*1.55+.3;ctx.fillRect(st[0]*w,st[1]*h,sz,sz)
+ }
+ for(let j=0;j<stars.length;j+=17){
+  let a=stars[j],x=a[0]*w,y=a[1]*h,k=.3+.7*(.5+.5*Math.sin(t*.001+a[3]));
+  ctx.globalAlpha=k*.55;ctx.fillStyle='#ffffff';ctx.fillRect(x-3,y-.35,6,.7);ctx.fillRect(x-.35,y-3,.7,6);
+  ctx.globalAlpha=k*.18;ctx.drawImage(glow,x-10,y-10,20,20)
+ }
+ if(cosmic){
+  const destination=stage==='final'?1:0;
+  const progress=reduced?1:clamp((t-morphAt)/morphDuration,0,1);
+  blend=clamp(morphFrom+(destination-morphFrom)*progress,0,1);
+  if(stage==='galaxy'&&progress>=1&&!transitionTo)$('morph').disabled=false;
+  const m=ease(Math.max(0,blend)),R=Math.min(w*.45,h*.32),cx=w/2,cy=h*(.41-.13*m),fade=ease(cosmicFade);
+  const cs=Math.cos(spin),sn=Math.sin(spin),cyaw=Math.cos(yaw),syaw=Math.sin(yaw),ct=Math.cos(tilt),st=Math.sin(tilt);
+  const sway=reduced?0:Math.sin(t*.00065)*.025*m;
+  // Project the nebula disk into the exact same orientation as the stellar disk.
+  const discAlpha=(1-m)*fade;
+  if(discAlpha>.004){
+   const exX=cs*cyaw,eyX=-sn*cyaw;
+   const exY=sn*st+cs*syaw*ct,eyY=cs*st-sn*syaw*ct;
+   ctx.save();ctx.translate(cx,cy);ctx.transform(exX,exY,eyX,eyY,0,0);
+   ctx.globalAlpha=discAlpha*.87;
+   ctx.drawImage(diskTexture,-R*1.05,-R*1.05,R*2.10,R*2.10);
+   ctx.restore();
+   ctx.globalAlpha=discAlpha*.82;ctx.drawImage(coreLight,cx-R*.45,cy-R*.30,R*.90,R*.60);
+  }
+  ctx.fillStyle='#ffffff';
+  for(let i=0;i<activeParticles;i++){
+   let p=pts[i],x=p.x*cs-p.y*sn,y=p.x*sn+p.y*cs,z=p.z;
+   let xx=x*cyaw+z*syaw,zz=-x*syaw+z*cyaw,yy=y*st-zz*ct,depth=y*ct+zz*st;
+   // A gentle physical perspective, kept close to the disk projection.
+   let perspective=7/(7-depth),gx=xx*R*perspective,gy=yy*R*perspective;
+   let q=portrait&&portrait[i%portrait.length],hx=q?q[0]*R*1.65:p.hx*R,hy=q?q[1]*R*2.15:p.hy*R;
+   let px=cx+gx*(1-m)+(hx-hy*sway)*m,py=cy+gy*(1-m)+(hy+hx*sway)*m;
+   let size=p.size*(perspective*(1-m)+m);
+   let starAlpha=clamp(p.brightness*(1+depth*.20),.035,1)*fade;
+   let targetAlpha=(.36+Math.min(1,p.size)*.45)*fade*(q?(.17+.83*q[2]):1);
+   // Keep the same white star colour throughout both directions of the morph.
+   ctx.globalAlpha=starAlpha*(1-m)+targetAlpha*m;
+   ctx.fillRect(px-size*.5,py-size*.5,size,size);
+   if(i%(mobile?251:113)===0&&p.brightness>.32&&m<.98){
+    const glowSize=5+p.size*4;ctx.globalAlpha=starAlpha*(1-m)*.44;
+    ctx.drawImage(i%7===0?roseLight:blueLight,px-glowSize*.5,py-glowSize*.5,glowSize,glowSize);
+   }
+  }
+  if(stage==='final'&&blend>=1&&document.body.classList.contains('morphing')){document.body.classList.remove('morphing');$('final').inert=false}
+  if(stage==='galaxy'&&!drag&&blend<.001&&!transitionTo){
+    frameCost+=performance.now()-costStart;
+    if(++frames===40){let avg=frameCost/frames;
+      activeParticles=Math.round(Math.max(particleMin,Math.min(particleMax,activeParticles*(avg>18?.82:avg<8?1.08:1))));
+      frameInterval=mobile?1000/(avg>24?24:30):avg>20?1000/30:avg<9?1000/60:1000/45;frames=0;frameCost=0
+    }
+  }
+ }
+ ctx.globalAlpha=1;
+}
+requestAnimationFrame(draw);
+
+
+function burst(hearts=true){const el=document.createElement('div');el.style.cssText='position:fixed;inset:0;pointer-events:none;z-index:20';document.body.append(el);for(let i=0;i<(mobile?30:80);i++){const p=document.createElement('span');p.textContent=hearts?'♥':'✦';p.style.cssText='position:absolute;left:50%;top:45%;color:'+palette[i%6]+';font-size:'+(8+Math.random()*18)+'px';el.append(p);let a=Math.random()*Math.PI*2,r=80+Math.random()*Math.max(innerWidth,innerHeight)*.55;p.animate([{transform:'translate(0,0)',opacity:1},{transform:`translate(${Math.cos(a)*r}px,${Math.sin(a)*r}px)`,opacity:0}],{duration:1200+Math.random()*800,fill:'forwards'})}setTimeout(()=>el.remove(),2200)}
+const phrases=["Поля, я люблю тебя больше, чем могу выразить словами.", "Ты — мой самый прекрасный подарок судьбы.", "Твоя улыбка делает мой мир светлее.", "Я бы выбрал тебя в любой Вселенной.", "Моё любимое место — рядом с тобой.", "В твоих глазах я мог бы потеряться навсегда.", "Поль, ты моё бесконечное счастье.", "Даже среди миллиардов звёзд я искал бы только тебя.", "Мне хочется обнимать тебя и никогда не отпускать.", "Каждый день я нахожу новую причину любить тебя.", "Твой голос — моя любимая мелодия.", "Ты делаешь особенными даже самые обычные дни.", "Я хочу встретить с тобой ещё очень много Новых годов.", "Если бы любовь измерялась звёздами, мне не хватило бы всей Вселенной.", "Полин, как же я счастлив, что мы встретились.", "Рядом с тобой время летит слишком быстро.", "Ты — причина моей самой искренней улыбки.", "Мне никогда не надоест говорить, что я тебя люблю.", "Даже когда мы далеко друг от друга, ты в моих мыслях.", "Я хочу быть причиной твоего счастья.", "Твои объятия дороже любых подарков.", "Мне нравится в тебе даже то, чего ты сама не замечаешь.", "Моё сердце улыбается, когда я вижу тебя.", "Я хочу создавать с тобой тысячи счастливых воспоминаний.", "Ты — самое прекрасное, что со мной произошло.", "Поль, ты невероятно красивая.", "Мне хочется заботиться о тебе и видеть тебя счастливой.", "Даже самая яркая звезда не сравнится с твоими глазами.", "Я хочу, чтобы наша история продолжалась ещё очень долго.", "С тобой даже молчание становится прекрасным.", "Если бы я мог загадать только одно желание, я бы загадал наше счастье.", "Ты украла моё сердце, и я не собираюсь требовать его обратно.", "Мне всегда будет мало времени, проведённого с тобой.", "Я хочу поддерживать тебя даже в самые трудные моменты.", "Поля, ты даже не представляешь, насколько сильно я тебя люблю.", "Среди всех случайностей жизни встреча с тобой — моя любимая.", "Я люблю твою улыбку, твой голос, твой характер и каждую твою особенность.", "Ты превращаешь мои обычные дни в маленькие праздники.", "Я хочу гулять с тобой, смеяться, обниматься и просто быть рядом.", "Моё сердце каждый раз бьётся быстрее, когда я вижу тебя.", "Спасибо тебе за то, что ты появилась в моей жизни.", "Я хочу, чтобы у нас было ещё бесконечно много счастливых моментов.", "Ты — моя самая любимая мысль перед сном.", "Если бы можно было вернуться в прошлое, я бы снова захотел встретить тебя.", "Пусть меняются годы, но не наши чувства.", "Кто бы мог подумать, что одна встреча в ДК станет началом такой прекрасной истории?", "23 декабря — день, который навсегда останется особенным для меня.", "Я создал для тебя целую Вселенную, но даже она слишком мала, чтобы показать всю мою любовь.", "Поля, из всех чудес этой Вселенной моё самое любимое чудо — это ты. ❤️"];let bag=[];function surprise(){if(!bag.length){bag=phrases.slice();for(let i=bag.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[bag[i],bag[j]]=[bag[j],bag[i]]}}$('compliment').textContent=bag.pop();burst();document.body.animate([{boxShadow:'inset 0 0 0 #f7a8df00'},{boxShadow:'inset 0 0 180px #f7a8df88'},{boxShadow:'inset 0 0 0 #f7a8df00'}],{duration:1800})}$('love').onclick=surprise;
+function resetMail(){
+ opened=false;$('env').classList.remove('opened','breaking');$('mail').classList.remove('departing');
+ $('mail').querySelector('.muted').textContent='Открой, любимая. Внутри — частичка моего сердца ❤️';
+ $('letter').classList.remove('reveal');$('letter').querySelector('article').scrollTop=0;
+}
+function restart(){
+ if(transitionTo)return;
+ stopMusic();resetMail();$('word').value='';$('error').textContent='';$('word').classList.remove('shake');
+ document.body.classList.remove('dim');$('compliment').textContent='';$('actionStatus').textContent='';
+ $('finalCaption').textContent='Мой самый главный подарок 2026 года — ты.';
+ bag=[];saved='gate';ci=0;yaw=0;tilt=.70;spin=0;velocity=0;drag=null;
+ try{localStorage.setItem('polinaNY2027-v7-test','gate')}catch(e){}
+ show('gate');
+}
+$('restart').onclick=restart;$('replay').onclick=restart;
+let saved;try{saved=localStorage.getItem('polinaNY2027-v7-test')}catch(e){}
+$('continueSaved').onclick=()=>{if(['mail','letter','galaxy','final'].includes(saved))playMusic();show(saved);};
+$('begin').onclick=()=>show(['gate','mail','letter','galaxy','final'].includes(saved)?'resume':'gate');
+show('count');tick();
+let statusTimer;
+function notifyAction(text){clearTimeout(statusTimer);$('actionStatus').textContent=text;statusTimer=setTimeout(()=>{$('actionStatus').textContent=''},4000)}
+function letterText(){
+ return Array.from(document.querySelector('article').children).map(el=>el.textContent.trim()).filter(Boolean).join('\n\n');
+}
+async function copyLetter(){
+ const text=letterText();
+ try{
+  if(navigator.clipboard&&navigator.clipboard.writeText){await navigator.clipboard.writeText(text);notifyAction('Письмо скопировано ❤️');return}
+ }catch(e){}
+ const el=document.createElement('textarea');el.value=text;el.setAttribute('readonly','');
+ el.style.cssText='position:fixed;left:0;top:0;width:1px;height:1px;opacity:.01;font-size:16px';
+ document.body.append(el);el.focus();el.select();el.setSelectionRange(0,el.value.length);
+ let ok=false;try{ok=document.execCommand('copy')}catch(e){}el.remove();
+ if(ok){notifyAction('Письмо скопировано ❤️');return}
+ window.prompt('Скопируй письмо:',text);
+}
+$('copyLetter').onclick=copyLetter;
+function downloadBlob(blob,name){
+ const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;
+ document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);
+}
+function saveStarPortrait(){
+ if(stage!=='final'||blend<.999||transitionTo)return;
+ const b=document.createElement('canvas');b.width=b.height=1440;
+ const x=b.getContext('2d'),S=b.width,cx=S/2,cy=S/2,R=S*.42;
+ const bg=x.createRadialGradient(cx,cy,0,cx,cy,S*.73);
+ bg.addColorStop(0,'#1b192d');bg.addColorStop(.52,'#101221');bg.addColorStop(1,'#070810');
+ x.fillStyle=bg;x.fillRect(0,0,S,S);
+ // The same star coordinates and luminance as the displayed portrait, at higher resolution.
+ x.fillStyle='#ffffff';
+ for(let i=0;i<stars.length;i++){const st=stars[i],sz=.7+st[2]*2.1;x.globalAlpha=.22+st[2]*.55;x.fillRect(st[0]*S,st[1]*S,sz,sz)}
+ for(let i=0;i<activeParticles;i++){
+  const p=pts[i],q=portrait&&portrait[i%portrait.length];
+  const hx=q?q[0]*R*1.65:p.hx*R,hy=q?q[1]*R*2.15:p.hy*R;
+  const px=cx+hx,py=cy+hy,sz=p.size*2.55;
+  x.globalAlpha=(.36+Math.min(1,p.size)*.45)*(q?(.17+.83*q[2]):1);
+  x.fillRect(px-sz*.5,py-sz*.5,sz,sz);
+  if(i%151===0&&p.size>.8){x.globalAlpha=.25;x.drawImage(blueLight,px-8,py-8,16,16)}
+ }
+ x.globalAlpha=1;
+ if(b.toBlob)b.toBlob(blob=>{if(blob){downloadBlob(blob,'Наш звёздный портрет.png');notifyAction('Портрет сохранён как PNG')}else notifyAction('Не удалось создать портрет')},'image/png');
+ else{const a=document.createElement('a');a.href=b.toDataURL('image/png');a.download='Наш звёздный портрет.png';document.body.append(a);a.click();a.remove();notifyAction('PNG готов')}
+}
+$('savePortrait').onclick=saveStarPortrait;
+const headings=['До нашего первого Нового года вместе…','Твой новогодний сюрприз уже ждёт тебя.','Немного терпения, моя любимая…','В полночь начнётся маленькое чудо.','Для самой особенной девушки в моей Вселенной.'];let hi=0;setInterval(()=>{if(stage==='count')$('count').querySelector('h1').textContent=headings[hi++%headings.length]},5000);const captions=['Мой самый главный подарок 2026 года — ты.','2026 — начало нашей истории. 2027 — её продолжение.','Первый Новый год вместе. И далеко не последний.','Пусть меняются годы, но не наши чувства.'];let ci=0;setInterval(()=>{if(stage==='final')$('finalCaption').textContent=captions[ci++%captions.length]},6000);
+</script></body></html>
