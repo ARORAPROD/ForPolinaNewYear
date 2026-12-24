@@ -124,7 +124,7 @@ let transitionTo=null, rendered=false;
 const music=$('solas');let musicEnabled=false,musicTimer=null;
 function playMusic(){if(!musicEnabled){musicEnabled=true;music.currentTime=0;} if(music.paused&&musicTimer===null)music.play().catch(()=>{});}
 function stopMusic(){musicEnabled=false;clearTimeout(musicTimer);musicTimer=null;music.pause();music.currentTime=0;}
-music.addEventListener('ended',()=>{if(!musicEnabled)return;musicTimer=setTimeout(()=>{musicTimer=null;if(musicEnabled){music.currentTime=0;music.play().catch(()=>{});}},10000);});
+music.addEventListener('ended',()=>{musicEnabled=false;clearTimeout(musicTimer);musicTimer=null;});
 document.addEventListener('click',()=>{if(musicEnabled&&music.paused&&!music.ended&&musicTimer===null)music.play().catch(()=>{});});
 
 function commitScreen(s){
