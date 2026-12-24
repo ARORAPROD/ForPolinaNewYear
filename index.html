@@ -247,6 +247,7 @@ surface.addEventListener('pointermove',e=>{
 function release(e){if(drag&&drag.id===e.pointerId){if(performance.now()-drag.t>100)velocity=0;drag=null}}
 surface.addEventListener('pointerup',release);surface.addEventListener('pointercancel',release);surface.addEventListener('lostpointercapture',release);
 let blend=0,morphFrom=0,morphAt=0,morphDuration=5000,last=0,activeParticles=mobile?6000:10500,frames=0,frameCost=0,cosmicFade=0,previousCosmic=false,frameInterval=1000/(mobile?30:45);
+const countStars=stars.concat(Array.from({length:stars.length*2},()=>[Math.random(),Math.random(),Math.random(),Math.random()*6]));let countTravel=0;
 const ease=x=>x*x*(3-2*x);
 function draw(t){
  requestAnimationFrame(draw);
@@ -258,14 +259,23 @@ function draw(t){
  if(!cosmic){blend=0;morphFrom=0}
  if(!drag&&!reduced){spin+=dt*.00012*(1-blend);yaw+=velocity*dt;velocity*=Math.pow(.94,dt/32)}
  ctx.globalAlpha=1;ctx.clearRect(0,0,w,h);
- for(let st of stars){
-  ctx.globalAlpha=.22+.55*(.5+.5*Math.sin(t*.00065+st[3]));ctx.fillStyle='#ffffff';
-  let sz=st[2]*1.55+.3;ctx.fillRect(st[0]*w,st[1]*h,sz,sz)
- }
- for(let j=0;j<stars.length;j+=17){
-  let a=stars[j],x=a[0]*w,y=a[1]*h,k=.3+.7*(.5+.5*Math.sin(t*.001+a[3]));
-  ctx.globalAlpha=k*.55;ctx.fillStyle='#ffffff';ctx.fillRect(x-3,y-.35,6,.7);ctx.fillRect(x-.35,y-3,.7,6);
-  ctx.globalAlpha=k*.18;ctx.drawImage(glow,x-10,y-10,20,20)
+ const countdown=stage==='count';
+ const remaining=Math.max(0,target-Date.now());
+ const urgency=countdown?Math.max(0,Math.min(1,1-Math.log1p(remaining/1000)/Math.log1p(8*86400))):0;
+ const energy=urgency*urgency;
+ const field=countdown?countStars:stars;
+ const count=countdown?Math.round(stars.length*(1+2*energy)):stars.length;
+ if(countdown&&!reduced)countTravel+=dt*.000008*(1+35*energy);
+ for(let i=0;i<count;i++){
+  const st=field[i],x=((st[0]+(countdown?countTravel*(.25+st[2])*.35:0))%1)*w,y=((st[1]+(countdown?countTravel*(.4+st[2]):0))%1)*h;
+  const twinkle=.5+.5*Math.sin(t*.00065*(1+energy*3)+st[3]);
+  ctx.globalAlpha=Math.min(1,.22+.55*twinkle+energy*.25);ctx.fillStyle='#ffffff';
+  const sz=(st[2]*1.55+.3)*(1+energy*.9);ctx.fillRect(x,y,sz,sz);
+  if(i%17===0){
+   const k=.3+.7*twinkle,ray=3+energy*3,halo=10+energy*8;
+   ctx.globalAlpha=Math.min(1,k*(.55+energy*.35));ctx.fillRect(x-ray,y-.35,ray*2,.7);ctx.fillRect(x-.35,y-ray,.7,ray*2);
+   ctx.globalAlpha=k*(.18+energy*.30);ctx.drawImage(glow,x-halo,y-halo,halo*2,halo*2);
+  }
  }
  if(cosmic){
   const destination=stage==='final'?1:0;
